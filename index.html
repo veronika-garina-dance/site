@@ -10,6 +10,10 @@
   <meta property="og:site_name" content="Вероника Гарина">
   <meta property="og:title" content="Вероника Гарина — танец как язык души">
   <meta property="og:description" content="Вероника Гарина: Театр танца души, выступления на мероприятиях и экстатик.">
+  <!-- TODO: заменить на реальное превью 1200×630 -->
+  <meta property="og:image" content="https://YOUR-SITE/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
@@ -65,7 +69,7 @@
     h3 { font: var(--text-h3); }
     ul { padding: 0; list-style: none; }
     a { color: inherit; text-underline-offset: .24em; }
-    img { display: block; width: 100%; height: auto; }
+    img, video { display: block; width: 100%; height: auto; }
     button, input, textarea { font: inherit; }
     :focus-visible { outline: 2px solid var(--ocean-900); outline-offset: 4px; }
     [id] { scroll-margin-block-start: 24px; }
@@ -110,8 +114,9 @@
     .hero-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 6vw, 96px); }
     .hero-copy { display: grid; justify-items: start; gap: 24px; }
     .hero h1 em { display: block; color: var(--ocean-800); }
-    .hero-copy > p:not(.eyebrow) { max-width: 33ch; color: var(--ink-700); }
-    .hero-copy .actions { margin-top: 8px; }
+    .hero-copy > p:not(.eyebrow):not(.hero-lead) { max-width: 33ch; color: var(--ink-700); }
+    .hero-copy > .hero-lead { max-width: 56ch; color: var(--ink-700); font: 400 16px/28px var(--font-text); }
+    .hero-copy > .actions { margin-top: 8px; }
     .hero-figure { min-width: 0; width: min(100%, 528px); justify-self: end; }
     .hero-figure img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center; background: var(--ocean-900); }
     .caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 12px; }
@@ -119,9 +124,12 @@
     .theater { background: var(--pearl-100); }
     .events { background: var(--pearl-50); }
     .ecstatic { background: var(--mist-100); }
-    .section-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 16px 8%; align-items: end; margin-bottom: 42px; }
+
+    /* Интро секций: заголовок сверху, текст под ним на всю ширину */
+    .section-intro { display: grid; gap: 18px; align-items: start; margin-bottom: 42px; }
     .section-title { display: grid; gap: 14px; }
-    .section-note { display: grid; gap: 8px; max-width: 44ch; }
+    .section-note { display: grid; gap: 8px; max-width: none; }
+
     .photo-strip { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--lagoon-500); }
     .photo-strip img { aspect-ratio: 3 / 2; object-fit: cover; background: var(--ocean-900); }
     .photo-strip__tags {
@@ -139,20 +147,31 @@
     .card { overflow: hidden; background: var(--white); border-radius: var(--radius-card); box-shadow: var(--shadow-card); transition: box-shadow .25s ease; }
     .card:hover { box-shadow: var(--shadow-card-hover); }
     .card__frame { overflow: hidden; background: var(--mist-200); }
-    .card__media { aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
-    .card:hover .card__media { transform: scale(1.03); }
+    .card__media { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
+
+    /* Карточки с видео — компактные вертикальные 9:16 */
+    #theater .card-grid--pair {
+      grid-template-columns: repeat(2, minmax(0, 300px));
+      justify-content: center;
+    }
+
+    .card__frame video.card__media {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: var(--ocean-900);
+      display: block;
+    }
+
+    .card__frame:has(video) {
+      background: var(--ocean-900);
+    }
+
+    .card:hover img.card__media { transform: scale(1.03); }
+    .card:hover video.card__media { transform: none; }
     .card__text { display: grid; gap: 6px; padding: 18px 20px 20px; }
     .section-actions { margin-top: 32px; }
-
-    .ecstatic-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
-    .ecstatic-gallery { display: grid; grid-template-columns: 1fr .7fr; gap: 8px; align-items: end; }
-    .ecstatic-gallery img { aspect-ratio: 4 / 5; object-fit: cover; background: var(--ocean-900); }
-    .ecstatic-gallery img + img { aspect-ratio: 3 / 2; }
-    .schedule { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--mist-200); background: var(--pearl-50); }
-    .schedule h3 { margin-bottom: 12px; }
-    .schedule dl { margin-block: 14px 24px; }
-    .schedule dl div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); }
-    .schedule dt { font: var(--text-small); }
 
     .dark { color: var(--white); background: var(--ocean-800); }
     .dark :focus-visible { outline-color: var(--sand-200); }
@@ -172,11 +191,22 @@
     textarea.field { min-height: 136px; resize: vertical; }
     .legal-note { padding: 10px 12px; border-left: 2px solid var(--sand-200); background: var(--ocean-900); }
     .contact-form .btn { justify-self: start; }
+    .form-status { min-height: 24px; font: var(--text-small); color: var(--sand-100); }
+    .form-status.is-success { color: #b8f0d0; }
+    .form-status.is-error { color: #ffd0c8; }
 
     .site-footer { border-top: 1px solid var(--lagoon-300); }
-    .footer-main { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px 40px; padding-block: 32px; }
+    .footer-main { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px 40px; padding-block: 32px; }
     .footer-nav { justify-self: end; }
     .footer-nav a { font: var(--text-small); text-decoration: none; }
+    .footer-contacts { display: grid; gap: 10px; justify-self: end; }
+    .socials { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+    .socials a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 16px;
+      border: 1px solid var(--lagoon-300); border-radius: 999px; font: var(--text-small); text-decoration: none;
+      transition: background-color .2s ease;
+    }
+    .socials a:hover { background: var(--ocean-900); text-decoration: none; }
     .footer-legal { background: var(--ocean-900); padding-block: 14px; }
 
     .has-reveal .reveal:not(.is-visible) { opacity: 0; transform: translateY(16px); }
@@ -191,6 +221,12 @@
       .site-nav ul { gap: 12px 16px; }
     }
 
+    @media (width < 1024px) {
+      .footer-main { grid-template-columns: auto 1fr; }
+      .footer-nav { justify-self: end; }
+      .footer-contacts { grid-column: 2; justify-self: end; }
+    }
+
     @media (width < 768px) {
       :root { --section-y: 64px; }
       .header-inner { grid-template-columns: minmax(0, 1fr) auto; min-height: 72px; gap: 8px 12px; padding-block: 8px; }
@@ -201,8 +237,10 @@
       .site-header[data-menu] .menu-toggle { display: inline-flex; grid-column: 2; grid-row: 1; }
       .site-header[data-menu] .header-contact { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-bottom: 8px; }
       .site-header[data-menu="closed"] :is(.site-nav, .header-contact) { display: none; }
-      .hero-inner, .section-intro, .ecstatic-layout, .contact-inner, .footer-main { grid-template-columns: minmax(0, 1fr); }
+      .hero-inner, .contact-inner, .footer-main { grid-template-columns: minmax(0, 1fr); }
       .hero-copy { gap: 16px; }
+      .hero-copy > .actions { order: 2; }
+      .hero-copy > .hero-lead { order: 3; }
       .hero-figure { justify-self: start; }
       .section-intro { margin-bottom: 24px; }
       .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -211,13 +249,22 @@
       .card-grid, .card-grid--pair { grid-template-columns: minmax(0, 1fr); }
       .form-row { grid-template-columns: minmax(0, 1fr); }
       .footer-nav { justify-self: start; }
+      .footer-contacts { grid-column: 1; justify-self: start; }
+    }
+
+    /* На мобильных карточки с видео — компактные 280px */
+    @media (width < 768px) {
+      #theater .card-grid--pair {
+        grid-template-columns: minmax(0, 280px);
+        justify-content: center;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .has-reveal .reveal:not(.is-visible) { opacity: 1; transform: none; }
-      .card:hover .card__media { transform: none; }
+      .card:hover img.card__media { transform: none; }
     }
   </style>
 </head>
@@ -244,7 +291,8 @@
         <div class="hero-copy">
           <p class="eyebrow rule-label">Вероника Гарина</p>
           <h1 id="hero-title">Танец как <em>язык души</em></h1>
-          <p>Театр танца души, выступления на мероприятиях и экстатик.</p>
+          <p>Театр танца души, выступления на мероприятиях и практики свободного танца.</p>
+          <p class="hero-lead">Приветствую! Я работаю на стыке танца и психологии. Создаю не просто танец, а историю, которая имеет смысл и заставляет задуматься о важном. Помогаю людям вновь почувствовать своё тело — ощутить, насколько оно может быть пластичным, гибким и грациозным. И вместе с этим прожить свои эмоции, глубже осознать: чего я хочу, куда двигаюсь, что мне действительно нравится и какие отношения я строю с собой и миром. Ко мне можно прийти и не танцевать «правильно» — а танцевать сердцем и душой.</p>
           <div class="actions">
             <a class="btn" href="#theater">Смотреть направления <span aria-hidden="true">↓</span></a>
             <a class="btn btn--ghost" href="#contact">Связаться</a>
@@ -253,8 +301,8 @@
         <figure class="hero-figure">
           <img src="images/veronika-hero.jpg" width="960" height="1200" fetchpriority="high" alt="Абстрактная заглушка для портрета Вероники Гариной или кадра в движении">
           <figcaption class="caption">
-            <span class="eyebrow">Портрет / 01</span>
-            <span class="pending">[уточнить: фото для первого экрана]</span>
+            <span class="eyebrow">Вероника Гарина</span>
+            <span class="pending">Танцевально двигательный терапевт, педагог-хореограф и танцор</span>
           </figcaption>
         </figure>
       </div>
@@ -264,12 +312,11 @@
       <div class="container">
         <div class="section-intro reveal">
           <div class="section-title">
-            <p class="eyebrow rule-label">01 / Театр</p>
+            <p class="eyebrow rule-label">Направление</p>
             <h2 id="theater-title">Театр танца души</h2>
           </div>
-          <div class="section-note pending">
-            <p>[уточнить: короткий текст о театре]</p>
-            <p>[уточнить: роль Вероники в театре]</p>
+          <div class="section-note">
+            <p>В театре танца души мы не просто учимся пластике тела, разбираем разные танцевальные стили и умение управлять телом. На этих занятиях ты можешь раскрыть свой стиль движений, выразить чувства через танец и протанцевать то, что у тебя в сердце. Я не буду учить тебя «как правильно» — я буду давать тебе знания, техники и мой опыт, через которые ты затанцуешь по-своему. И этот момент — самый красивый! Ты можешь прийти без опыта, в любом весе, в любом возрасте. Я рада всем, кто искренне хочет прикоснуться к танцу как к искусству самовыражения и понимания своего внутреннего мира.</p>
           </div>
         </div>
         <figure class="photo-strip" aria-label="Фотополоса театра">
@@ -281,14 +328,40 @@
           </figcaption>
         </figure>
         <div class="card-grid card-grid--pair reveal">
+          <!--
+            Видео вертикальные (9:16), object-fit: cover.
+            Если mp4 на GitHub Pages не тянет — заменить <video> на iframe VK Video:
+            <iframe class="card__media" src="https://vk.com/video_ext.php?oid=...&id=...&hd=2"
+                    title="Видео с занятий" loading="lazy" allowfullscreen
+                    allow="autoplay; encrypted-media; fullscreen"></iframe>
+          -->
           <article class="card">
-            <div class="card__frame"><img class="card__media" src="images/theater-04.jpg" width="800" height="600" loading="lazy" alt="Заглушка для театрального кадра о жесте"></div>
-            <div class="card__text"><h3>Жест</h3><p class="pending">[уточнить: подпись к первому кадру]</p></div>
+            <div class="card__frame">
+              <video class="card__media" controls preload="metadata" playsinline poster="images/theater-04.jpg" width="720" height="1280" aria-label="Видео с занятий театра танца души">
+                <source src="videos/theater-04.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео. <a href="videos/theater-04.mp4">Скачать видео</a>.
+              </video>
+            </div>
+            <div class="card__text">
+              <h3>Видео с занятий</h3>
+              <p class="pending">[уточнить: подпись к первому видео]</p>
+            </div>
           </article>
           <article class="card">
-            <div class="card__frame"><img class="card__media" src="images/theater-05.jpg" width="800" height="600" loading="lazy" alt="Заглушка для театрального кадра о сцене"></div>
-            <div class="card__text"><h3>Сцена</h3><p class="pending">[уточнить: подпись ко второму кадру]</p></div>
+            <div class="card__frame">
+              <video class="card__media" controls preload="metadata" playsinline poster="images/theater-05.jpg" width="720" height="1280" aria-label="Видео о наборе в новую группу театра танца души">
+                <source src="videos/theater-05.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео. <a href="videos/theater-05.mp4">Скачать видео</a>.
+              </video>
+            </div>
+            <div class="card__text">
+              <h3>Открыт набор в новую группу</h3>
+              <p class="pending">[уточнить: подпись ко второму видео]</p>
+            </div>
           </article>
+        </div>
+        <div class="actions section-actions">
+          <a class="btn" href="#contact">Записаться <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -297,23 +370,22 @@
       <div class="container">
         <div class="section-intro reveal">
           <div class="section-title">
-            <p class="eyebrow rule-label">02 / Выступления</p>
+            <p class="eyebrow rule-label">Выступления</p>
             <h2 id="events-title">Танцор-артист на мероприятиях</h2>
           </div>
-          <p class="section-note pending">[уточнить: короткое описание выступлений]</p>
+          <div class="section-note">
+            <p>С радостью выступлю на вашем мероприятии и порадую гостей яркими номерами на праздниках: днях рождения, свадьбах, корпоративах и других событиях. А также могу сопроводить ваш музыкальный концерт творческими номерами. Номер обсуждается и подбирается под тематику события и ваши пожелания.</p>
+          </div>
         </div>
         <div class="card-grid">
           <article class="card">
             <div class="card__frame"><img class="card__media" src="images/events-01.jpg" width="800" height="600" loading="lazy" alt="Заглушка для первого фото выступления"></div>
-            <div class="card__text"><p class="eyebrow">Формат / 01</p><h3 class="pending">[уточнить: свадьбы]</h3></div>
           </article>
           <article class="card">
             <div class="card__frame"><img class="card__media" src="images/events-02.jpg" width="800" height="600" loading="lazy" alt="Заглушка для второго фото выступления"></div>
-            <div class="card__text"><p class="eyebrow">Формат / 02</p><h3 class="pending">[уточнить: корпоративы и частные события]</h3></div>
           </article>
           <article class="card">
             <div class="card__frame"><img class="card__media" src="images/events-03.jpg" width="800" height="600" loading="lazy" alt="Заглушка для третьего фото выступления"></div>
-            <div class="card__text"><p class="eyebrow">Формат / 03</p><h3 class="pending">[уточнить: фестивали]</h3></div>
           </article>
         </div>
         <div class="actions section-actions">
@@ -326,26 +398,26 @@
       <div class="container">
         <div class="section-intro reveal">
           <div class="section-title">
-            <p class="eyebrow rule-label">03 / Свободное движение</p>
-            <h2 id="ecstatic-title">Экстатик</h2>
+            <p class="eyebrow rule-label">Практики свободного танца</p>
+            <h2 id="ecstatic-title">Экстатик денс</h2>
           </div>
-          <p class="section-note pending">[уточнить: короткое описание экстатика Вероники]</p>
+          <div class="section-note">
+            <p>С дорогим супругом я веду практику свободного танца — Экстатик денс. Здесь полностью интуитивное движение, свобода тела и проживание своих чувств. Через музыку и танец мы тихо и бережно ведём тебя в медитацию в движении, где часто приходит облегчение, осознание или то самое состояние спокойствия, любви, тихой радости.</p>
+          </div>
         </div>
-        <div class="ecstatic-layout">
-          <figure class="ecstatic-gallery" aria-label="Фотографии экстатика">
-            <img src="images/ecstatic-01.jpg" width="720" height="900" loading="lazy" alt="Абстрактная заглушка для основного фото экстатика">
-            <img src="images/ecstatic-02.jpg" width="840" height="560" loading="lazy" alt="Абстрактная заглушка для дополнительного фото экстатика">
-          </figure>
-          <div class="schedule">
-            <h3>Формат и расписание</h3>
-            <p class="pending">[уточнить: формат встречи]</p>
-            <dl>
-              <div><dt>Дни</dt><dd class="pending">[уточнить: дни]</dd></div>
-              <div><dt>Время</dt><dd class="pending">[уточнить: время]</dd></div>
-              <div><dt>Место</dt><dd class="pending">[уточнить: место]</dd></div>
-            </dl>
-            <a class="btn" href="#contact">Записаться <span aria-hidden="true">↗</span></a>
-          </div>
+        <div class="card-grid">
+          <article class="card">
+            <div class="card__frame"><img class="card__media" src="images/ecstatic-01.jpg" width="720" height="900" loading="lazy" alt="Абстрактная заглушка для основного фото экстатика"></div>
+          </article>
+          <article class="card">
+            <div class="card__frame"><img class="card__media" src="images/ecstatic-02.jpg" width="840" height="560" loading="lazy" alt="Абстрактная заглушка для дополнительного фото экстатика"></div>
+          </article>
+          <article class="card">
+            <div class="card__frame"><img class="card__media" src="images/ecstatic-03.jpg" width="840" height="560" loading="lazy" alt="Абстрактная заглушка для дополнительного фото экстатика"></div>
+          </article>
+        </div>
+        <div class="actions section-actions">
+          <a class="btn" href="https://sergeygarinv.github.io/Site-Ecstatic-Dance-NN/" target="_blank" rel="noopener noreferrer">Записаться <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -355,10 +427,21 @@
         <div class="contact-copy reveal">
           <p class="contact-kicker rule-label">Контакт</p>
           <h2 id="contact-title">Давайте свяжемся</h2>
-          <p>Расскажите, что вас интересует: театр, выступление или экстатик.</p>
+          <p>Расскажите, что вас интересует: театр танца души, выступление на мероприятии или практики свободного танца.</p>
         </div>
-        <form class="contact-form" name="contact" method="post" data-netlify="true" netlify-honeypot="website" aria-describedby="form-legal">
-          <p hidden><label>Оставьте это поле пустым <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <!--
+          Форма отправляется через Formspree (endpoint xdezlqpg).
+          TODO: заменить https://YOUR-SITE/ в _next на реальный адрес сайта (нужно только для fallback без JS).
+        -->
+        <form class="contact-form" id="contact-form" name="contact" method="post"
+              action="https://formspree.io/f/xdezlqpg"
+              aria-describedby="form-legal">
+          <!-- Honeypot для Formspree: боты заполняют, люди не видят -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <!-- Тема письма -->
+          <input type="hidden" name="_subject" value="Заявка с сайта Вероники Гариной">
+          <!-- Куда перенаправить после отправки без JS -->
+          <input type="hidden" name="_next" value="https://YOUR-SITE/#contact">
           <div class="form-row">
             <div class="form-item">
               <label class="small" for="contact-name">Имя</label>
@@ -375,6 +458,7 @@
           </div>
           <p class="legal-note pending" id="form-legal">[уточнить: политика конфиденциальности и ссылка]</p>
           <button class="btn btn--cream" type="submit">Отправить сообщение <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -391,9 +475,14 @@
           <li><a href="#contact">Связаться</a></li>
         </ul>
       </nav>
-      <p class="pending">[уточнить: телефон, email и ссылки на соцсети]</p>
+      <div class="footer-contacts">
+        <ul class="socials" aria-label="Социальные сети">
+          <li><a href="https://vk.ru/ps.veronichka" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">VK</a></li>
+          <li><a href="https://t.me/veronika_garina" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-legal"><p class="container pending">[уточнить: юридическая информация и ссылки]</p></div>
+    <!-- <div class="footer-legal"><p class="container pending">[уточнить: юридическая информация и ссылки]</p></div> -->
   </footer>
 
   <script>
@@ -445,6 +534,82 @@
         else if (field.validity.patternMismatch) field.setCustomValidity(field.title);
       });
     });
+
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+
+    if (contactForm) {
+      const formLoadedAt = Date.now();
+      const AJAX_ENDPOINT = 'https://formspree.io/f/xdezlqpg';
+
+      contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
+
+        // time-trap: если форму отправили быстрее 2 секунд — это бот
+        if (Date.now() - formLoadedAt < 2000) {
+          if (formStatus) {
+            formStatus.textContent = 'Подождите пару секунд и попробуйте снова.';
+            formStatus.className = 'form-status is-error';
+          }
+          return;
+        }
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const initialLabel = submitButton.innerHTML;
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Отправляем…';
+        if (formStatus) {
+          formStatus.textContent = '';
+          formStatus.className = 'form-status';
+        }
+
+        // если сервер не отвечает 15 секунд — обрываем запрос
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+
+        try {
+          const response = await fetch(AJAX_ENDPOINT, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: { Accept: 'application/json' },
+            signal: controller.signal
+          });
+
+          const data = await response.json().catch(() => ({}));
+
+          // Formspree при успехе возвращает { ok: true }
+          // при ошибке — HTTP 4xx и { error: "...", errors: [...] }
+          const isOk = response.ok && data.ok === true;
+          if (!isOk) {
+            const message =
+              data.error ||
+              data.errors?.[0]?.message ||
+              `Ошибка ${response.status}`;
+            throw new Error(message);
+          }
+
+          if (formStatus) {
+            formStatus.textContent = 'Спасибо! Сообщение отправлено — я свяжусь с вами.';
+            formStatus.classList.add('is-success');
+          }
+          contactForm.reset();
+        } catch (error) {
+          console.error('Form submit error:', error);
+          if (formStatus) {
+            const detail = error.name === 'AbortError' ? 'Сервер не отвечает. ' : '';
+            formStatus.textContent =
+              detail + 'Не удалось отправить сообщение. Попробуйте ещё раз или напишите в VK / Telegram.';
+            formStatus.classList.add('is-error');
+          }
+        } finally {
+          clearTimeout(timer);
+          submitButton.disabled = false;
+          submitButton.innerHTML = initialLabel;
+        }
+      });
+    }
   </script>
 </body>
 </html>
