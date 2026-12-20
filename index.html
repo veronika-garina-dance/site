@@ -149,10 +149,18 @@
     .card__frame { overflow: hidden; background: var(--mist-200); }
     .card__media { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
 
-    /* Карточки с видео — компактные вертикальные 9:16 */
-    #theater .card-grid--pair {
-      grid-template-columns: repeat(2, minmax(0, 300px));
+    /* Первое видео — над фотополосой; видео вертикальные 9:16 */
+    .theater-video-single,
+    .card-grid--single {
+      grid-template-columns: minmax(0, 300px);
       justify-content: center;
+    }
+    .theater-video-single {
+      display: grid;
+      margin-bottom: var(--gutter);
+    }
+    .card-grid--single {
+      margin-top: var(--gutter);
     }
 
     .card__frame video.card__media {
@@ -166,6 +174,13 @@
 
     .card__frame:has(video) {
       background: var(--ocean-900);
+    }
+
+    /* Фото в Экстатик денс — вертикальные, выше, целиком */
+    #ecstatic .card__media {
+      aspect-ratio: 2 / 3;
+      object-fit: contain;
+      background: var(--pearl-50);
     }
 
     .card:hover img.card__media { transform: scale(1.03); }
@@ -254,7 +269,8 @@
 
     /* На мобильных карточки с видео — компактные 280px */
     @media (width < 768px) {
-      #theater .card-grid--pair {
+      .theater-video-single,
+      .card-grid--single {
         grid-template-columns: minmax(0, 280px);
         justify-content: center;
       }
@@ -320,26 +336,14 @@
             <p>Я не буду учить тебя «как правильно» — я буду давать тебе знания, техники и мой опыт, через которые ты затанцуешь по-своему. И этот момент — самый красивый! Ты можешь прийти без опыта, в любом весе, в любом возрасте. Я рада всем, кто искренне хочет прикоснуться к танцу как к искусству самовыражения и понимания своего внутреннего мира.</p>
           </div>
         </div>
-        <figure class="photo-strip" aria-label="Фотополоса театра">
-          <img src="images/theater-01.jpg" width="840" height="560" loading="lazy" alt="Заглушка для общего плана театральной сцены">
-          <img src="images/theater-02.jpg" width="840" height="560" loading="lazy" alt="Заглушка для кадра с движением в театре">
-          <img src="images/theater-03.jpg" width="840" height="560" loading="lazy" alt="Заглушка для детали театрального образа">
-          <figcaption class="photo-strip__tags">
-            <span class="pill">Театр</span><span class="pill">Пластика</span><span class="pill">Душа</span>
-          </figcaption>
-        </figure>
-        <div class="card-grid card-grid--pair reveal">
-          <!--
-            Видео вертикальные (9:16), object-fit: cover.
-            Если mp4 на GitHub Pages не тянет — заменить <video> на iframe VK Video:
-            <iframe class="card__media" src="https://vk.com/video_ext.php?oid=...&id=...&hd=2"
-                    title="Видео с занятий" loading="lazy" allowfullscreen
-                    allow="autoplay; encrypted-media; fullscreen"></iframe>
-          -->
+
+        <!-- Первое видео — над фотополосой, вертикальное -->
+        <div class="theater-video-single reveal">
           <article class="card">
             <div class="card__frame">
               <video class="card__media" controls preload="metadata" playsinline poster="images/theater-04.jpg" width="720" height="1280" aria-label="Видео с занятий театра танца души">
-                <source src="videos/theater-04.mov" type="video/mp4">
+                <source src="videos/theater-04.mp4" type="video/mp4">
+                <source src="videos/theater-04.mov" type="video/quicktime">
                 Ваш браузер не поддерживает видео. <a href="videos/theater-04.mp4">Скачать видео</a>.
               </video>
             </div>
@@ -348,6 +352,19 @@
               <p class="pending"></p>
             </div>
           </article>
+        </div>
+
+        <figure class="photo-strip" aria-label="Фотополоса театра">
+          <img src="images/theater-01.jpg" width="840" height="560" loading="lazy" alt="Заглушка для общего плана театральной сцены">
+          <img src="images/theater-02.jpg" width="840" height="560" loading="lazy" alt="Заглушка для кадра с движением в театре">
+          <img src="images/theater-03.jpg" width="840" height="560" loading="lazy" alt="Заглушка для детали театрального образа">
+          <figcaption class="photo-strip__tags">
+            <span class="pill">Театр</span><span class="pill">Пластика</span><span class="pill">Душа</span>
+          </figcaption>
+        </figure>
+
+        <!-- Второе видео — под фотополосой, вертикальное -->
+        <div class="card-grid card-grid--single reveal">
           <article class="card">
             <div class="card__frame">
               <video class="card__media" controls preload="metadata" playsinline poster="images/theater-05.jpg" width="720" height="1280" aria-label="Видео о наборе в новую группу театра танца души">
@@ -361,6 +378,7 @@
             </div>
           </article>
         </div>
+
         <div class="actions section-actions">
           <a class="btn" href="#contact">Записаться <span aria-hidden="true">↗</span></a>
         </div>
